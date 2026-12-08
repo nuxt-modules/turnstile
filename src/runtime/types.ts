@@ -72,4 +72,6 @@ export interface TurnstileValidationResponse {
   'challenge_ts'?: string
   'action'?: string
   'cdata'?: string
+  /** Only returned when a testing secret key is used. */
+  'metadata'?: { result_with_testing_key?: boolean }
 }

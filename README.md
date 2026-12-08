@@ -148,6 +148,18 @@ export default defineEventHandler(async (event) => {
 })
 ```
 
+**Sending the visitor's IP**:
+
+You can optionally pass the visitor's IP address, which is forwarded to Cloudflare as [`remoteip`](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/). The second and third arguments are the request event and an `AbortSignal`:
+
+```js
+return await verifyTurnstileToken(token, event, undefined, {
+  remoteip: getRequestIP(event, { xForwardedFor: true }),
+})
+```
+
+Only use `xForwardedFor` if your app runs behind a proxy that you trust to set this header.
+
 ## 💻 Development
 
 - Clone this repository
