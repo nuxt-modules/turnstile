@@ -16,11 +16,9 @@ shamefullyHoist: true
 strictPeerDependencies: false
 
 allowBuilds:
-  '@parcel/watcher': false
   esbuild: false
   unrs-resolver: false
 
 minimumReleaseAgeExclude:
-  - '@nuxt/*'
-  - nuxt-nightly
-  - nuxt@4.6.2
+  - env-runner@0.3.13
+  - nitro@3.0.261221-rc
